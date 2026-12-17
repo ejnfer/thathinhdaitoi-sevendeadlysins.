@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Thất Hình Đại Tội</title>
+<meta name="claude:search" content="Trắc nghiệm tâm lý tiếng Việt 60 câu về bảy đại tội: kiêu ngạo, đố kỵ, phẫn nộ, lười biếng, tham lam, ham ăn, dục vọng. Người làm bài chọn từng câu, rồi nhận lá bài đại tội chủ đạo, đại tội ẩn, nỗi sợ gốc rễ và biểu đồ tỷ lệ cả bảy tội. Giao diện gothic tối, viền vàng đồng, đỏ rượu vang, giống một bài trắc nghiệm tính cách hoặc bói bài Tarot.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html,body{margin:0;background:#09090b}
+body{font-family:Inter,system-ui,sans-serif;color:#e7e5e4;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,rgba(136,19,55,.35),transparent 55%),radial-gradient(ellipse at 90% 100%,rgba(212,175,55,.08),transparent 50%),#09090b;background-attachment:fixed}
+.serif{font-family:Cinzel,Georgia,serif}
+.glass{background:rgba(26,20,23,.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(212,175,55,.35)}
+.gold{color:#d4af37}
+.glowbar{background:linear-gradient(90deg,#881337,#d4af37);box-shadow:0 0 14px rgba(212,175,55,.65)}
+@keyframes qin{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+.qin{animation:qin .35s ease both}
+button:focus-visible{outline:2px solid #d4af37;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.qin{animation:none}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const {useState,useEffect,useRef}=React;
+const html=htm.bind(React.createElement);
+
+const P={
+crown:'<path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/>',
+eye:'<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>',
+flame:'<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
+moon:'<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+coins:'<circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/>',
+utensils:'<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>',
+heart:'<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
+left:'<path d="m15 18-6-6 6-6"/>',
+copy:'<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+redo:'<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
+shuffle:'<path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22"/><path d="m18 2 4 4-4 4"/><path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2"/><path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8"/><path d="m18 14 4 4-4 4"/>',
+check:'<path d="M20 6 9 17l-5-5"/>',
+skull:'<circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><path d="M8 20v2h8v-2"/><path d="m12.5 17-.5-1-.5 1h1z"/><path d="M16 20a2 2 0 0 0 1.56-3.25 8 8 0 1 0-11.12 0A2 2 0 0 0 8 20"/>'
+};
+const Ic=({n,s=22,c=''})=>html`<svg width=${s} height=${s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className=${c} aria-hidden="true" dangerouslySetInnerHTML=${{__html:P[n]}}/>`;
+
+const Q=[
+`Khi thấy một người quen đạt được thành tựu lớn một cách dễ dàng hơn mình, phản xạ đầu tiên của tôi là soi xét xem họ có may mắn hay nhờ vả ai không.`,
+`Tôi thường trì hoãn những việc không mang lại kết quả ngay lập tức, dù biết rõ để lâu sẽ gây rắc rối lớn.`,
+`Trong một cuộc tranh luận, việc chứng minh đối phương sai quan trọng với tôi hơn là tìm ra giải pháp chung.`,
+`Tôi hay giữ lại những món đồ, thông tin hoặc mối quan hệ không còn dùng tới chỉ vì cảm giác không muốn mất đi thứ thuộc về mình.`,
+`Khi tâm trạng tồi tệ, tôi có xu hướng tìm đến sự thỏa mãn tức thời (ăn uống quá đà, mua sắm, cày phim, lướt mạng liên tục) để lấp đầy cảm giác trống rỗng.`,
+`Nếu bị ai đó vô tình chạm vào tự ái, tôi có thể ghim chuyện đó trong đầu rất lâu dù bề ngoài vẫn tỏ ra bình thường.`,
+`Tôi thường xuyên cảm thấy bứt rứt hoặc thiếu thốn ngay cả khi vừa đạt được mục tiêu mà mình từng ao ước.`,
+`Tôi thấy khó chịu khi phải nghe lời khuyên từ những người mà tôi đánh giá là kém năng lực hơn mình.`,
+`Khi có xung đột xảy ra, tôi dễ buông ra những lời nói mang tính sát thương cao nhất có thể để kết thúc cuộc cãi vã.`,
+`Tôi sẵn sàng bỏ qua bữa ăn, giấc ngủ hoặc các mối quan hệ xung quanh nếu đang bị cuốn vào một thú vui hoặc một mục tiêu nào đó.`,
+`Tôi thường làm mọi việc ở mức "vừa đủ qua cửa" thay vì dốc hết sức để làm cho thật xuất sắc.`,
+`Tôi cảm thấy không thoải mái khi phải chia sẻ công lao, tài nguyên hoặc sự chú ý của người khác với một người thứ ba.`,
+`Tôi hay âm thầm so sánh cuộc sống, ngoại hình hoặc mức thu nhập của mình với người khác trên mạng xã hội.`,
+`Khi thấy người khác làm việc chậm chạp hoặc kém hiệu quả, tôi dễ mất kiên nhẫn và muốn giật lấy làm cho xong.`,
+`Tôi hiếm khi chủ động xin lỗi trước vì làm vậy khiến tôi cảm thấy mình đang ở thế yếu.`,
+`Tôi thường có cảm giác muốn sở hữu trọn vẹn thời gian và sự ưu tiên của những người thân thiết với mình.`,
+`Nếu một việc đòi hỏi quá nhiều công sức chuẩn bị, tôi thường tìm lý do hợp lý để bỏ qua nó.`,
+`Tôi dễ bị kích thích bởi những trải nghiệm mới lạ, cảm giác mạnh hoặc những thứ mang lại khoái cảm nhanh chóng.`,
+`Tôi cảm thấy hả hê nhẹ trong lòng khi thấy một người từng tỏ ra hơn mình gặp phải thất bại.`,
+`Khi tức giận, tôi thường trút sự bực dọc đó lên cả những người hoặc đồ vật không liên quan.`,
+`Tôi tin rằng phần lớn mọi người xung quanh không đủ tầm để hiểu hết những suy nghĩ của tôi.`,
+`Tôi rất khó vứt bỏ hoặc cho đi những thứ mình đã bỏ công sức hay tiền bạc ra có được, kể cả khi chúng đã vô dụng.`,
+`Tôi thường xuyên thức khuya hoặc nằm lướt điện thoại hàng giờ liền dù biết ngày mai mình có việc quan trọng.`,
+`Tôi hay cảm thấy cuộc sống hiện tại của mình quá nhạt nhẽo nếu thiếu đi những kích thích về mặt cảm xúc hoặc thể chất.`,
+`Khi thấy ai đó được khen ngợi trước đám đông, tôi thường vô thức tìm ra một khuyết điểm của họ để cân bằng lại cảm giác của mình.`,
+`Tôi dễ nổi đóa nếu kế hoạch của mình bị người khác làm xáo trộn vào phút chót.`,
+`Tôi thường chọn cách im lặng hoặc né tránh thay vì đối mặt trực tiếp với những vấn đề phức tạp trong các mối quan hệ.`,
+`Tôi luôn muốn mình phải là người nắm quyền kiểm soát hoặc đưa ra quyết định cuối cùng trong tập thể.`,
+`Khi thích một thứ gì đó (một món ăn, một trò chơi, một người), tôi có xu hướng lao vào tận hưởng đến mức cạn kiệt mới thôi.`,
+`Tôi thường cảm thấy bất công khi thấy người khác có xuất phát điểm tốt hơn mình.`,
+`Tôi hay tính toán thiệt hơn rất kỹ trước khi giúp đỡ ai đó, kể cả với bạn bè thân thiết.`,
+`Tôi dễ cảm thấy bực bội khi phải giải thích một vấn đề quá hai lần cho người khác hiểu.`,
+`Tôi ít khi thừa nhận mình không biết về một chủ đề nào đó khi đang nói chuyện với người khác.`,
+`Nếu có thể chọn con đường ít tốn sức nhất mà vẫn đạt kết quả tạm ổn, tôi sẽ luôn chọn nó.`,
+`Tôi thường xuyên rơi vào trạng thái "thèm muốn" một thứ gì đó mới mẻ ngay sau khi vừa sở hữu thứ cũ.`,
+`Tôi cảm thấy khó chịu khi người khác bắt chước phong cách, ý tưởng hoặc cách làm việc của mình.`,
+`Tôi hay giữ chặt những bí mật hoặc thông tin có lợi cho mình thay vì chia sẻ để mọi người cùng biết.`,
+`Khi bị dồn vào chân tường, phản ứng tự nhiên của tôi là tấn công ngược lại thay vì nhượng bộ.`,
+`Tôi thường đánh giá thấp những lời phê bình của người khác vì cho rằng họ không ở trong hoàn cảnh của mình.`,
+`Tôi rất ngại phải bắt đầu một thói quen mới đòi hỏi sự kỷ luật cao mỗi ngày.`,
+`Tôi dễ bị cuốn theo các cuộc vui hoặc cám dỗ dù trước đó đã tự nhủ là sẽ tiết chế lại.`,
+`Tôi từng cảm thấy ghen tị với chính bạn thân hoặc người thân của mình khi họ gặp may mắn.`,
+`Tôi hay tích trữ tiền bạc, vật chất hoặc kiến thức ở mức dư thừa để đề phòng cảm giác bất an.`,
+`Tôi thường mất bình tĩnh rất nhanh khi gặp sự cố kỹ thuật, kẹt xe hoặc phải chờ đợi lâu.`,
+`Tôi thích cảm giác được người khác nể phục hoặc ngước nhìn, dù ngoài mặt tôi có thể tỏ ra khiêm tốn.`,
+`Nhiều khi tôi biết rõ mình cần phải hành động ngay, nhưng cơ thể và tâm trí cứ ì ra không nhúc nhích nổi.`,
+`Tôi thường dùng các thú vui giải trí để trốn tránh việc phải suy nghĩ về tương lai hoặc áp lực hiện tại.`,
+`Tôi hay để ý xem người khác có đang được đối xử ưu ái hơn mình hay không.`,
+`Tôi không thích cho người khác mượn đồ đạc cá nhân vì sợ họ làm hỏng hoặc không giữ gìn như mình.`,
+`Khi ai đó làm trái ý tôi, tôi có xu hướng cắt đứt liên lạc hoặc lạnh nhạt ngay lập tức.`,
+`Tôi thường mặc định rằng cách làm của mình là tối ưu nhất cho đến khi có bằng chứng không thể chối cãi chứng minh điều ngược lại.`,
+`Tôi dễ bỏ cuộc giữa chừng nếu một dự án cá nhân không cho thấy dấu hiệu thành công sau vài tuần đầu.`,
+`Tôi thường có xu hướng tiêu thụ mọi thứ (thông tin, thực phẩm, cảm xúc) vượt quá nhu cầu thực tế của cơ thể.`,
+`Tôi cảm thấy không cam tâm nếu bản thân phải chịu thiệt thòi dù chỉ một chút trong các thỏa thuận chung.`,
+`Tôi hay để bụng những lỗi lầm nhỏ nhặt của người khác và lôi nó ra nhắc lại khi có xích mích.`,
+`Tôi cảm thấy việc phải cúi đầu nhờ vả người khác là một điều rất khó chịu.`,
+`Nếu không có áp lực từ bên ngoài (hạn chót, người giám sát), tôi rất khó tự giác hoàn thành công việc.`,
+`Tôi thường xuyên cảm thấy trống rỗng ngay sau khi kết thúc một cuộc vui hoặc đạt được một khoái cảm nào đó.`,
+`Tôi hay thắc mắc tại sao những người kém cỏi hơn mình lại có thể đạt được vị trí cao.`,
+`Tôi luôn muốn có thêm nhiều lựa chọn dự phòng trong mọi việc vì sợ cảm giác bị thiếu thốn.`
+];
+
+const S=[
+{id:'pride',vi:'Kiêu ngạo',en:'Pride',ic:'crown',g:[3,8,15,21,28,33,39,45,51,56],
+ fear:'Nỗi sợ bị xem thường, sợ mình không có giá trị.',
+ text:'Bạn xây giá trị bản thân trên năng lực và vị thế. Lòng tự tôn giúp bạn dẫn dắt và đứng vững, nhưng cũng khiến bạn khó nhận sai, khó nhờ vả. Dưới lớp vỏ vững vàng là nhu cầu được công nhận.',
+ drv:'nhu cầu kiểm soát và được nể trọng',cat:'nó đặt cái tôi lên trước mỗi cuộc đối thoại'},
+{id:'envy',vi:'Đố kỵ',en:'Envy',ic:'eye',g:[1,13,19,25,30,36,42,48,59],
+ fear:'Nỗi sợ thua kém, sợ bị bỏ lại phía sau.',
+ text:'Bạn có chiếc radar so sánh rất nhạy. Nó chỉ ra điều bạn thật sự khao khát, nhưng nếu chạy tự do sẽ bào mòn niềm vui với thành quả của chính mình.',
+ drv:'chiếc radar so sánh luôn bật',cat:'nó biến thành tích của người khác thành thước đo giá trị của bạn'},
+{id:'wrath',vi:'Phẫn nộ',en:'Wrath',ic:'flame',g:[6,9,14,20,26,32,38,44,50,55],
+ fear:'Nỗi sợ bất lực, sợ ranh giới của mình bị xâm phạm.',
+ text:'Cơn giận là người gác cổng của bạn: nó bật lên khi ranh giới bị chạm tới. Nguồn năng lượng ấy có thể thành động lực mạnh mẽ, hoặc thành sát thương nếu không được dẫn đường.',
+ drv:'phản xạ phòng thủ rất nhanh',cat:'nó bùng lên mỗi khi bạn thấy mình bị dồn vào chân tường'},
+{id:'sloth',vi:'Lười biếng',en:'Sloth',ic:'moon',g:[2,11,17,23,27,34,40,46,52,57],
+ fear:'Nỗi sợ thất bại và kiệt sức, sợ cố gắng rồi vẫn chưa đủ.',
+ text:'Sự trì hoãn của bạn hiếm khi là lười thật sự. Thường đó là cách né áp lực và nỗi sợ làm chưa đủ tốt. Bạn cần những hệ thống nhỏ, rõ ràng hơn là cố gắng dùng ý chí.',
+ drv:'xu hướng né tránh và tiết kiệm sức',cat:'nó thì thầm rằng để mai cũng được'},
+{id:'greed',vi:'Tham lam',en:'Greed',ic:'coins',g:[4,12,16,22,31,37,43,49,54,60],
+ fear:'Nỗi sợ thiếu thốn và mất kiểm soát.',
+ text:'Bạn luôn tính trước một bước để giữ mình an toàn. Sự cẩn trọng ấy giúp bạn vững vàng, nhưng khi nỗi sợ thiếu hụt cầm lái, bạn khó buông, khó chia sẻ và khó thấy đủ.',
+ drv:'bản năng tích lũy và giữ chặt',cat:'nó khiến bạn muốn giữ nhiều hơn mức mình cần'},
+{id:'gluttony',vi:'Ham ăn',en:'Gluttony',ic:'utensils',g:[5,7,35,47,53],
+ fear:'Nỗi sợ khoảng trống nội tâm và cảm giác thiếu hụt.',
+ text:'Bạn tìm đến sự nạp đầy để xoa dịu cảm xúc khó chịu. Thứ bạn thật sự đói thường không phải thức ăn hay giải trí, mà là sự an ủi và cảm giác đủ đầy.',
+ drv:'nhu cầu lấp đầy khoảng trống',cat:'nó đẩy bạn đi tìm khoái cảm tức thời để dịu bớt cảm xúc'},
+{id:'lust',vi:'Dục vọng',en:'Lust',ic:'heart',g:[10,18,24,29,41,58],
+ fear:'Nỗi sợ tẻ nhạt và cô đơn, sợ không được khao khát.',
+ text:'Bạn sống bằng cường độ của cảm xúc và trải nghiệm. Đam mê là nhiên liệu cho sức sống, nhưng khi chạy theo kích thích quá đà, khoảng trống sau cuộc vui sẽ càng lớn.',
+ drv:'khát khao trải nghiệm mãnh liệt',cat:'nó thúc bạn lao vào những kích thích mới'}
+];
+const SY={
+'pride|wrath':'Kiêu ngạo cộng Phẫn nộ: bạn dễ bùng nổ khi lòng tự ái bị chạm tới. Cái tôi bị đụng vào thì cơn giận lập tức dựng lên làm lá chắn.',
+'gluttony|sloth':'Lười biếng cộng Ham ăn: bạn có xu hướng trốn áp lực thực tại bằng sự hưởng thụ tức thời. Càng né việc khó, bạn càng tìm đến thứ dễ chịu.',
+'envy|greed':'Đố kỵ cộng Tham lam: bên dưới là nỗi bất an sâu sắc về vị thế và sự sở hữu. Thấy người khác có, bạn càng muốn giữ chặt phần của mình.'
+};
+const synergy=(a,b)=>SY[[a.id,b.id].sort().join('|')]||`Ở bạn, ${a.vi} (${a.drv}) là động cơ chính, còn ${b.vi} là xúc tác ngầm: ${b.cat}. ${a.vi} thường không xuất hiện một mình mà mượn hình hài của ${b.vi}.`;
+const calc=a=>S.map(s=>{const r=s.g.reduce((t,q)=>t+a[q-1],0)/(s.g.length*2)*100;return{...s,r,pct:Math.round(r)}}).sort((x,y)=>y.r-x.r);
+const CH=[['Không đồng ý',0],['Trung lập',1],['Đồng ý',2]];
+
+function App(){
+ const [step,setStep]=useState('intro');
+ const [i,setI]=useState(0);
+ const [a,setA]=useState(Array(60).fill(null));
+ const [m,setM]=useState(false);
+ const [ok,setOk]=useState(false);
+ const lock=useRef(false);
+ useEffect(()=>{window.scrollTo(0,0);setM(false);if(step==='result'){const t=setTimeout(()=>setM(true),120);return()=>clearTimeout(t)}},[step]);
+ const start=()=>{setA(Array(60).fill(null));setI(0);setStep('quiz')};
+ const pick=v=>{
+  if(lock.current)return;lock.current=true;
+  const n=[...a];n[i]=v;setA(n);
+  setTimeout(()=>{lock.current=false;if(i===59)setStep('result');else setI(i+1)},250);
+ };
+ const back=()=>{if(!lock.current&&i>0)setI(i-1)};
+ const rand=()=>{setA(Array.from({length:60},()=>Math.floor(Math.random()*3)));setStep('result')};
+
+ if(step==='intro')return html`
+ <main className="min-h-screen flex items-center justify-center p-5">
+  <div className="glass rounded-2xl max-w-xl w-full p-8 sm:p-12 text-center">
+   <div className="flex justify-center gap-3 gold opacity-80 mb-6">${S.map(s=>html`<${Ic} key=${s.id} n=${s.ic} s=${20}/>`)}</div>
+   <h1 className="serif text-4xl sm:text-5xl font-bold gold leading-tight">Thất Hình Đại Tội</h1>
+   <p className="serif text-lg sm:text-xl mt-3 text-stone-200">Bản chất thật sự của bạn là gì?</p>
+   <p className="mt-6 text-stone-300 leading-relaxed">Bảy đại tội không phải bản án. Chúng là những lực ngầm đã định hình cách bạn yêu, giận, né tránh và khao khát. Sáu mươi câu hỏi sẽ lần ra tội nào đang cầm lái, và nỗi sợ nào nằm phía sau nó.</p>
+   <button onClick=${start} className="mt-8 px-8 py-3.5 rounded-full serif font-bold text-[#09090b] bg-[#d4af37] hover:bg-[#e6c75a] hover:shadow-[0_0_24px_rgba(212,175,55,.6)] transition">Bắt đầu phán xét</button>
+   <p className="mt-6 text-xs text-stone-400">60 câu, khoảng 8 phút. Trắc nghiệm mang tính giải trí và tự khám phá, không thay thế đánh giá chuyên môn.</p>
+  </div>
+ </main>`;
+
+ if(step==='quiz')return html`
+ <main className="min-h-screen max-w-xl mx-auto p-5 flex flex-col">
+  <div className="pt-4">
+   <div className="flex justify-between items-baseline mb-3">
+    <span className="serif gold text-lg">${String(i+1).padStart(2,'0')} / 60</span>
+    <span className="text-xs text-stone-400">${Math.round(i/60*100)}%</span>
+   </div>
+   <div className="h-1.5 rounded-full bg-white/10 overflow-hidden"><div className="h-full rounded-full glowbar transition-all duration-300" style=${{width:`${(i+1)/60*100}%`}}/></div>
+  </div>
+  <div key=${i} className="qin glass rounded-2xl p-6 sm:p-8 mt-8">
+   <p className="text-lg sm:text-xl leading-relaxed text-stone-100">${Q[i]}</p>
+   <div className="mt-8 flex flex-col gap-3">
+    ${CH.map(([t,v])=>html`<button key=${v} onClick=${()=>pick(v)} className=${'w-full py-3.5 px-4 rounded-xl border text-left font-medium transition hover:-translate-y-0.5 hover:border-[#d4af37] hover:bg-[#d4af37]/10 '+(a[i]===v?'border-[#d4af37] bg-[#d4af37]/20 text-[#f0d878]':'border-white/15 bg-white/5 text-stone-200')}>${t}</button>`)}
+   </div>
+  </div>
+  <div className="mt-6 flex items-center justify-between">
+   <button onClick=${back} disabled=${i===0} className="flex items-center gap-1 text-sm text-stone-300 hover:text-[#d4af37] disabled:opacity-30 disabled:hover:text-stone-300 transition"><${Ic} n="left" s=${18}/>Quay lại</button>
+   <button onClick=${rand} className="flex items-center gap-1.5 text-xs text-stone-400 hover:text-stone-200 transition"><${Ic} n="shuffle" s=${14}/>Điền ngẫu nhiên (Test nhanh)</button>
+  </div>
+ </main>`;
+
+ const R=calc(a),M=R[0],H=R[1];
+ const share=()=>{
+  const t=`Thất Hình Đại Tội\nĐại tội chủ đạo: ${M.vi} (${M.pct}%)\nĐại tội ẩn: ${H.vi} (${H.pct}%)\nNỗi sợ gốc rễ: ${M.fear}\n\n`+R.map(s=>`${s.vi}: ${s.pct}%`).join('\n');
+  const done=()=>{setOk(true);setTimeout(()=>setOk(false),2000)};
+  const fb=()=>{const e=document.createElement('textarea');e.value=t;document.body.appendChild(e);e.select();try{document.execCommand('copy');done()}catch(_){}e.remove()};
+  try{navigator.clipboard.writeText(t).then(done,fb)}catch(_){fb()}
+ };
+ return html`
+ <main className="min-h-screen max-w-xl mx-auto p-5 pb-12">
+  <div className="mt-4 rounded-2xl p-[3px] bg-gradient-to-b from-[#d4af37] via-[#881337] to-[#d4af37] shadow-[0_0_50px_rgba(136,19,55,.45)]">
+   <div className="rounded-[14px] bg-[#0c0a09] p-1.5">
+    <div className="rounded-[10px] border border-[#d4af37]/40 px-6 py-8 sm:px-8 text-center bg-[radial-gradient(ellipse_at_top,rgba(136,19,55,.3),transparent_65%)]">
+     <p className="text-sm text-stone-300">Đại tội chủ đạo của bạn</p>
+     <div className="mx-auto mt-5 w-24 h-24 rounded-full border border-[#d4af37] flex items-center justify-center gold shadow-[0_0_30px_rgba(212,175,55,.35)]"><${Ic} n=${M.ic} s=${44}/></div>
+     <h2 className="serif text-4xl font-bold gold mt-5">${M.vi}</h2>
+     <p className="serif italic text-stone-300 mt-1">${M.en}</p>
+     <p className="serif text-5xl font-bold text-stone-50 mt-4">${M.pct}%</p>
+     <p className="mt-5 text-stone-200 leading-relaxed text-left">${M.text}</p>
+     <div className="mt-6 rounded-xl border border-[#881337] bg-[#881337]/25 p-4 text-left">
+      <p className="serif text-[#fda4af] text-sm mb-1">Nỗi sợ gốc rễ</p>
+      <p className="text-stone-100">${M.fear}</p>
+     </div>
+    </div>
+   </div>
+  </div>
+
+  <section className="glass rounded-2xl p-6 mt-6">
+   <div className="flex items-center gap-4">
+    <div className="w-14 h-14 shrink-0 rounded-full border border-[#d4af37]/60 flex items-center justify-center gold"><${Ic} n=${H.ic} s=${26}/></div>
+    <div><p className="text-sm text-stone-300">Đại tội ẩn</p><p className="serif text-2xl gold leading-tight">${H.vi} <span className="text-stone-300 text-base">${H.pct}%</span></p></div>
+   </div>
+   <p className="mt-4 text-stone-200 leading-relaxed">${synergy(M,H)}</p>
+  </section>
+
+  <section className="glass rounded-2xl p-6 mt-6">
+   <h3 className="serif text-xl gold mb-5">Bức tranh nội tâm</h3>
+   <div className="flex flex-col gap-4">
+    ${R.map((s,k)=>html`<div key=${s.id}>
+     <div className="flex justify-between text-sm mb-1.5"><span className="flex items-center gap-2 text-stone-100"><${Ic} n=${s.ic} s=${16} c="gold"/>${s.vi}</span><span className="text-stone-300">${s.pct}%</span></div>
+     <div className="h-2 rounded-full bg-white/10 overflow-hidden"><div className=${'h-full rounded-full transition-all duration-700 '+(k<2?'glowbar':'bg-stone-500')} style=${{width:m?s.pct+'%':'0%'}}/></div>
+    </div>`)}
+   </div>
+   <p className="text-xs text-stone-400 mt-5">Mỗi tỷ lệ tính theo số câu của từng nhóm nên các tội được so sánh công bằng với nhau.</p>
+  </section>
+
+  <div className="mt-6 flex flex-col sm:flex-row gap-3">
+   <button onClick=${start} className="flex-1 flex items-center justify-center gap-2 py-3.5 rounded-full border border-[#d4af37] text-[#d4af37] hover:bg-[#d4af37]/10 transition font-medium"><${Ic} n="redo" s=${18}/>Làm lại trắc nghiệm</button>
+   <button onClick=${share} className="flex-1 flex items-center justify-center gap-2 py-3.5 rounded-full bg-[#d4af37] text-[#09090b] font-semibold hover:bg-[#e6c75a] transition"><${Ic} n=${ok?'check':'copy'} s=${18}/>${ok?'Đã sao chép':'Sao chép kết quả'}</button>
+  </div>
+ </main>`;
+}
+ReactDOM.createRoot(document.getElementById('root')).render(html`<${App}/>`);
+</script>
+</body>
+</html>
